@@ -1,0 +1,17 @@
+function isPrime(number) {
+  if (number <= 1) {
+    return false;
+  }
+
+  for (let i = 2; i < number; i++) {
+    if (number % i === 0) {
+      return false;
+    }
+  }
+
+  return true;
+}
+
+module.exports = { isPrime };
+
+// 2026.12.01 14:11
