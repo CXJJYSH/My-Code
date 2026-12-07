@@ -88,3 +88,15 @@ express.static(path.join(__dirname, "images"));
 GET http://localhost:3000/styles.css：Express 在 public 目录查找 styles.css，找到文件后发送给客户端。
 
 GET http://localhost:3000/images/image.png：由于请求以 /images 开头，Express 在 images 目录查找 image.png，找到文件后发送给客户端。
+
+5.
+
+在 Express 中，res.status(code) 做什么？
+
+发送描述服务器当前状态的 JSON 对象。
+读取随传入请求发送的状态码。
+错误。
+
+将客户端重定向到与给定代码匹配的 URL。
+设置状态码，通常与 res.send() 链式调用。
+正确！
