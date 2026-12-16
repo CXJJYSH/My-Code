@@ -7,8 +7,14 @@ const PORT = 3000;
 
 const server = http.createServer((req, res) => {
     const files = {
-        "/": { path: "./public/index.html", contentType: "text/html" },
-        "/index.html": { path: "./public/index.html", contentType: "text/html" },
+        "/": {
+            path: "./public/index.html",
+            contentType: "text/html"
+        },
+        "/index.html": {
+            path: "./public/index.html",
+            contentType: "text/html"
+        },
         "/script.js": {
             path: "./public/script.js",
             contentType: "text/javascript",
