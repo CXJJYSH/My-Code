@@ -4,18 +4,49 @@ import { WebSocketServer } from 'ws';
 
 const PORT = 3001;
 
+// const server = http.createServer((req, res) => {
+//     fs.readFile("./public/index.html", (err, data) => {
+//         if (err) {
+//             res.writeHead(500);
+//             res.end("Server Error");
+//             return;
+//         }
+
+//         res.writeHead(200, { "Content-Type": "text/html" });
+//         res.end(data);
+//     })
+// })
+
+// 不同文件要有不同的URL响应。
+
 const server = http.createServer((req, res) => {
-    fs.readFile("./public/index.html", (err, data) => {
+    let filePath;
+
+    if (req.url === '/') {
+        filePath = './public/index.html';
+    } else if (req.url === '/script.js') {
+        filePath = './public/script.js';
+    } else {
+        res.writeHead(404);
+        res.end('Not Found');
+        return;
+    }
+
+    fs.readFile(filePath, (err, data) => {
         if (err) {
             res.writeHead(500);
-            res.end("Server Error");
+            res.end('Server Error');
             return;
         }
 
-        res.writeHead(200, { "Content-Type": "text/html" });
+        const contentType = filePath.endsWith('.js')
+            ? 'text/javascript'
+            : 'text/html';
+
+        res.writeHead(200, { 'Content-Type': contentType });
         res.end(data);
-    })
-})
+    });
+});
 
 const wss = new WebSocketServer({ server });
 
